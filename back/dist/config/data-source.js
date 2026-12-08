@@ -18,6 +18,7 @@ exports.AppDataSource = new typeorm_1.DataSource({
             database: envs_1.envs.DB_DATABASE,
         }),
     ...(useSsl ? { ssl: { rejectUnauthorized: false } } : {}),
+    schema: envs_1.envs.DB_SCHEMA,
     dropSchema: false, // ¡Protección crítica contra borrado accidental de datos!
     synchronize: envs_1.envs.DB_SYNC || envs_1.envs.NODE_ENV === "development",
     logging: envs_1.envs.NODE_ENV === "development" ? ["error", "warn"] : false,

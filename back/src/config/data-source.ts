@@ -17,6 +17,7 @@ export const AppDataSource = new DataSource({
         database: envs.DB_DATABASE,
       }),
   ...(useSsl ? { ssl: { rejectUnauthorized: false } } : {}),
+  schema: envs.DB_SCHEMA,
   dropSchema: false, // ¡Protección crítica contra borrado accidental de datos!
   synchronize: envs.DB_SYNC || envs.NODE_ENV === "development",
   logging: envs.NODE_ENV === "development" ? ["error", "warn"] : false,

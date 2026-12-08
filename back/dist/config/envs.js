@@ -10,6 +10,7 @@ const envSchema = zod_1.z.object({
     DATABASE_URL: zod_1.z.string().optional(),
     DB_SSL: zod_1.z.string().optional().transform((val) => val === "true"),
     DB_SYNC: zod_1.z.string().optional().transform((val) => val === "true"),
+    DB_SCHEMA: zod_1.z.string().default("public"),
     DB_TYPE: zod_1.z.literal("postgres").default("postgres"),
     DB_HOST: zod_1.z.string().default("localhost"),
     DB_PORT: zod_1.z.string().default("5432").transform((val) => parseInt(val, 10)),
