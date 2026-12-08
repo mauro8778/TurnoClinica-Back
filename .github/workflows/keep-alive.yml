@@ -1,0 +1,14 @@
+name: Keep Alive (Business Hours)
+
+on:
+  schedule:
+    # Lunes a Viernes de 09:00 a 18:00 ART (12:00 a 20:59 UTC), cada 14 minutos
+    - cron: '*/14 12-20 * * 1-5'
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping /health
+        run: curl -fsS --max-time 60 "https://turnoclinica-enterprise-api.onrender.com/health" || true
