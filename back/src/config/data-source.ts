@@ -3,15 +3,22 @@ import { DataSource } from "typeorm";
 import { envs } from "./envs";
 import { User, Credential, Doctor, Specialty, Appointment, TriageAssessment } from "../entities";
 
+const useSsl = envs.DB_SSL || Boolean(envs.DATABASE_URL);
+
 export const AppDataSource = new DataSource({
   type: "postgres",
-  host: envs.DB_HOST,
-  port: envs.DB_PORT,
-  username: envs.DB_USERNAME,
-  password: envs.DB_PASSWORD,
-  database: envs.DB_DATABASE,
+  ...(envs.DATABASE_URL
+    ? { url: envs.DATABASE_URL }
+    : {
+        host: envs.DB_HOST,
+        port: envs.DB_PORT,
+        username: envs.DB_USERNAME,
+        password: envs.DB_PASSWORD,
+        database: envs.DB_DATABASE,
+      }),
+  ...(useSsl ? { ssl: { rejectUnauthorized: false } } : {}),
   dropSchema: false, // ¡Protección crítica contra borrado accidental de datos!
-  synchronize: envs.NODE_ENV === "development",
+  synchronize: envs.DB_SYNC || envs.NODE_ENV === "development",
   logging: envs.NODE_ENV === "development" ? ["error", "warn"] : false,
   entities: [User, Credential, Doctor, Specialty, Appointment, TriageAssessment],
   subscribers: [],

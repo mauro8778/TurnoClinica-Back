@@ -7,6 +7,9 @@ const envSchema = zod_1.z.object({
     NODE_ENV: zod_1.z.enum(["development", "production", "test"]).default("development"),
     PORT: zod_1.z.string().default("3001").transform((val) => parseInt(val, 10)),
     // Database PostgreSQL
+    DATABASE_URL: zod_1.z.string().optional(),
+    DB_SSL: zod_1.z.string().optional().transform((val) => val === "true"),
+    DB_SYNC: zod_1.z.string().optional().transform((val) => val === "true"),
     DB_TYPE: zod_1.z.literal("postgres").default("postgres"),
     DB_HOST: zod_1.z.string().default("localhost"),
     DB_PORT: zod_1.z.string().default("5432").transform((val) => parseInt(val, 10)),
@@ -14,6 +17,7 @@ const envSchema = zod_1.z.object({
     DB_PASSWORD: zod_1.z.string().default("postgres"),
     DB_DATABASE: zod_1.z.string().default("turnoclinica"),
     // Redis
+    REDIS_URL: zod_1.z.string().optional(),
     REDIS_HOST: zod_1.z.string().default("localhost"),
     REDIS_PORT: zod_1.z.string().default("6379").transform((val) => parseInt(val, 10)),
     REDIS_PASSWORD: zod_1.z.string().optional(),

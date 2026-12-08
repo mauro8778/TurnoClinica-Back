@@ -27,6 +27,10 @@ server.use(express.urlencoded({ extended: true, limit: "1mb" }));
 server.use(hpp());
 
 // 3. Documentación Interactiva Swagger / OpenAPI 3.0
+server.get("/", (req, res) => {
+  res.redirect(302, "/api-docs");
+});
+
 server.use(
   "/api-docs",
   swaggerUi.serve,

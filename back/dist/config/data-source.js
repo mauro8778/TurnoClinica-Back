@@ -5,15 +5,21 @@ require("reflect-metadata");
 const typeorm_1 = require("typeorm");
 const envs_1 = require("./envs");
 const entities_1 = require("../entities");
+const useSsl = envs_1.envs.DB_SSL || Boolean(envs_1.envs.DATABASE_URL);
 exports.AppDataSource = new typeorm_1.DataSource({
     type: "postgres",
-    host: envs_1.envs.DB_HOST,
-    port: envs_1.envs.DB_PORT,
-    username: envs_1.envs.DB_USERNAME,
-    password: envs_1.envs.DB_PASSWORD,
-    database: envs_1.envs.DB_DATABASE,
+    ...(envs_1.envs.DATABASE_URL
+        ? { url: envs_1.envs.DATABASE_URL }
+        : {
+            host: envs_1.envs.DB_HOST,
+            port: envs_1.envs.DB_PORT,
+            username: envs_1.envs.DB_USERNAME,
+            password: envs_1.envs.DB_PASSWORD,
+            database: envs_1.envs.DB_DATABASE,
+        }),
+    ...(useSsl ? { ssl: { rejectUnauthorized: false } } : {}),
     dropSchema: false, // ¡Protección crítica contra borrado accidental de datos!
-    synchronize: envs_1.envs.NODE_ENV === "development",
+    synchronize: envs_1.envs.DB_SYNC || envs_1.envs.NODE_ENV === "development",
     logging: envs_1.envs.NODE_ENV === "development" ? ["error", "warn"] : false,
     entities: [entities_1.User, entities_1.Credential, entities_1.Doctor, entities_1.Specialty, entities_1.Appointment, entities_1.TriageAssessment],
     subscribers: [],

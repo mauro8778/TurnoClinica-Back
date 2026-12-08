@@ -6,6 +6,9 @@ const envSchema = z.object({
   PORT: z.string().default("3001").transform((val) => parseInt(val, 10)),
   
   // Database PostgreSQL
+  DATABASE_URL: z.string().optional(),
+  DB_SSL: z.string().optional().transform((val) => val === "true"),
+  DB_SYNC: z.string().optional().transform((val) => val === "true"),
   DB_TYPE: z.literal("postgres").default("postgres"),
   DB_HOST: z.string().default("localhost"),
   DB_PORT: z.string().default("5432").transform((val) => parseInt(val, 10)),
@@ -14,6 +17,7 @@ const envSchema = z.object({
   DB_DATABASE: z.string().default("turnoclinica"),
   
   // Redis
+  REDIS_URL: z.string().optional(),
   REDIS_HOST: z.string().default("localhost"),
   REDIS_PORT: z.string().default("6379").transform((val) => parseInt(val, 10)),
   REDIS_PASSWORD: z.string().optional(),

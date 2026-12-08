@@ -25,6 +25,9 @@ server.use(express_1.default.urlencoded({ extended: true, limit: "1mb" }));
 // 3. Prevención de Ataques de Contaminación de Parámetros HTTP (HPP Protection)
 server.use((0, hpp_1.default)());
 // 3. Documentación Interactiva Swagger / OpenAPI 3.0
+server.get("/", (req, res) => {
+    res.redirect(302, "/api-docs");
+});
 server.use("/api-docs", swagger_ui_express_1.default.serve, swagger_ui_express_1.default.setup(swagger_1.swaggerSpec, {
     customSiteTitle: "TurnoClínica API Docs",
     swaggerOptions: {
