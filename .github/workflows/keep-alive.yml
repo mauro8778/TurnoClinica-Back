@@ -2,8 +2,8 @@ name: Keep Alive (Business Hours)
 
 on:
   schedule:
-    # Lunes a Viernes de 09:00 a 18:00 ART (12:00 a 20:59 UTC), cada 14 minutos
-    - cron: '*/14 12-20 * * 1-5'
+    # Lunes a Viernes de 10:00 a 17:00 ART (13:00 a 19:59 UTC), cada 14 minutos
+    - cron: '*/14 13-19 * * 1-5'
   workflow_dispatch:
 
 jobs:
