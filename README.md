@@ -15,7 +15,7 @@
 > 🚀 **Live API & Swagger Docs:** https://turnoclinica-enterprise-api.onrender.com/api-docs  
 > 💚 **Healthcheck:** https://turnoclinica-enterprise-api.onrender.com/health *(Render Free tier puede tardar ~30–50s en despertar tras inactividad)*
 
-Plataforma backend de alto rendimiento diseñada para procesar **+1,000,000 de usuarios/día** (~15 millones de peticiones/día), con **bloqueos distribuidos contra condiciones de carrera (Race Conditions)**, **colas asíncronas con BullMQ**, y un **motor de Triaje Clínico Inteligente impulsado por IA** bajo el estándar médico internacional **ESI (Emergency Severity Index)**.
+Plataforma backend de alto rendimiento diseñada para **alta concurrencia y baja latencia**, con **bloqueos distribuidos contra condiciones de carrera (Race Conditions)**, **colas asíncronas con BullMQ**, y un **motor de Triaje Clínico Inteligente impulsado por IA** bajo el estándar médico internacional **ESI (Emergency Severity Index)**.
 
 ---
 
@@ -23,7 +23,7 @@ Plataforma backend de alto rendimiento diseñada para procesar **+1,000,000 de u
 
 ```mermaid
 flowchart TD
-    Client["📱 Clientes Web / Mobile\n(~1M usuarios/día)"] --> LB["⚖️ Reverse Proxy / Load Balancer (Nginx / Cloudflare)"]
+    Client["📱 Clientes Web / Mobile\n(Alta Concurrencia)"] --> LB["⚖️ Reverse Proxy / Load Balancer (Nginx / Cloudflare)"]
     
     subgraph AppCluster["🚀 Capa de Aplicación (Node.js / Express / TypeScript)"]
         API1["API Instance 1"]
